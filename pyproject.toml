@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nylas-mcp"
+version = "0.1.0"
+description = "MCP server for Nylas v3, the universal email + calendar API. 7 tools for inbox triage, thread reading, draft replies, send, calendar listing, agenda search, event creation. The default agent rail for email + calendar across Gmail, Outlook, iCloud, Exchange."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "nylas", "email", "calendar", "gmail", "outlook", "ai-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+nylas-mcp = "nylas_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://nylas.com"
+Repository = "https://github.com/NoBanks/nylas-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nylas_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
